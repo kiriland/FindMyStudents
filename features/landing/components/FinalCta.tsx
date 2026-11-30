@@ -13,7 +13,7 @@ const TEXTURE = "ACC CIS ECO FIN MTH STA MKT MGT ENG PSY LAW COM "
 /** A last invitation, on a blue panel textured with department codes. */
 export default function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="py-[clamp(56px,8vw,96px)]">
+    <section aria-labelledby="cta-title" className="pb-[clamp(56px,8vw,96px)]">
       <div className="wrap">
         <div className="relative overflow-hidden rounded-[28px] bg-brand-strong px-[clamp(24px,5vw,72px)] py-[clamp(36px,6vw,80px)] text-white reveal">
           <div
