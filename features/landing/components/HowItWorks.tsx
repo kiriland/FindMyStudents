@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import CourseTag from "@/components/ui/CourseTag";
 import { SearchIcon } from "@/components/ui/icons";
+import { H2, LEDE, SECTION_Y } from "@/components/ui/typography";
 
-import { H2, LEDE, SECTION_Y } from "../styles";
 import SampleAvatar from "./SampleAvatar";
 
 interface Step {

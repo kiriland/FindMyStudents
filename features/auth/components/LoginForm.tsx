@@ -153,7 +153,7 @@ export default function LoginForm() {
           {loading ? "Logging in…" : "Log in"}
         </button>
       </form>
-      
+
       <br />
       <Link href="/reset-password" className={LINK_CLASS}>
         Forgot Password

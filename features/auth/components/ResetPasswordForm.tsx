@@ -10,23 +10,17 @@ import Input from "@/components/Input";
 import { buttonClass, LINK_CLASS } from "@/components/ui/button";
 import Field, { FormAlert, Spinner } from "@/components/ui/Field";
 import { handleResetPassword_Amplify } from "@/features/auth/auth-client";
-import {
-  currentReturnTo,
-  keepReturnTo,
-} from "@/features/auth/return-to-browser";
 
 import type { TurnstileInstance } from "./AuthChallenge";
 
 import AuthChallenge, { getChallengeToken } from "./AuthChallenge";
 import AuthShell, { SampleCourseCard } from "./AuthShell";
-import PasswordInput from "./PasswordInput";
 import TurnstileNote from "./TurnstileNote";
 
 export default function ResetPasswordForm() {
   const challenge = useRef<TurnstileInstance>(null);
   const submitting = useRef(false);
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -46,11 +40,10 @@ export default function ResetPasswordForm() {
 
     try {
       token = getChallengeToken(challenge.current);
-    
-      await handleResetPassword_Amplify(email)
+
+      await handleResetPassword_Amplify(email);
 
       router.push("/confirm-reset-password");
-
     } catch (error) {
       setError(
         error instanceof Error

@@ -4,10 +4,10 @@ import { Suspense } from "react";
 
 import { LINK_CLASS } from "@/components/ui/button";
 import { ChevronIcon } from "@/components/ui/icons";
+import { H2, LEDE } from "@/components/ui/typography";
 import { discoveryHref, EMPTY_QUERY } from "@/features/courses/course-model";
 
 import { getDepartmentIndex } from "../departments";
-import { H2, LEDE } from "../styles";
 
 const CODE =
   "relative inline-block rounded-sm pt-0.5 pb-1.5 font-display leading-[1.1] font-medium tracking-[-0.025em] text-subtle transition-[color,scale] duration-150 ease-soft after:absolute after:inset-x-0 after:bottom-0.5 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-xs after:bg-brand after:transition-transform after:duration-250 after:ease-soft after:content-[''] hover:text-brand-strong hover:after:scale-x-100 focus-visible:text-brand-strong focus-visible:after:scale-x-100 active:scale-96";
