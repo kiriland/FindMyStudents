@@ -163,6 +163,12 @@ export default function CourseSearchBar({
         // Arrow keys move between suggestions; Escape returns to the field.
         <div
           ref={menu}
+          // Pressing a suggestion must not blur the field. Safari (and iOS) don't focus links or
+          // buttons on tap, so the blur's relatedTarget would be null and the dropdown would
+          // unmount before the click lands.
+          onMouseDown={(event) => {
+            event.preventDefault();
+          }}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") {
               moveFocus(event, 1);
