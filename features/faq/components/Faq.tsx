@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { H2, LEDE } from "@/components/ui/typography";
+import { LEDE } from "@/components/ui/typography";
 
 import { FAQ } from "../faq";
 
@@ -21,7 +21,9 @@ export default function Faq() {
     >
       <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="self-start lg:sticky lg:top-[100px]">
-          <h1 className={H2}>Questions</h1>
+          <h1 className="font-display text-[clamp(34px,4.4vw,52px)] leading-[1.05] font-semibold tracking-[-0.04em]">
+            Questions
+          </h1>
           <p className={LEDE}>
             About searching, accounts, Help Offers, profiles and privacy.
           </p>
