@@ -1,14 +1,15 @@
+import type {
+  ConfirmResetPasswordInput,
+  ResetPasswordOutput,
+} from "aws-amplify/auth";
+
 import {
+  confirmResetPassword,
   confirmSignUp,
   getCurrentUser,
+  resetPassword,
   signIn,
   signUp,
-  resetPassword,
-  ResetPasswordOutput,
-  confirmResetPassword,
-  ConfirmResetPasswordInput,
-  updatePassword,
-  UpdatePasswordInput,
 } from "aws-amplify/auth";
 
 async function verifyChallenge(token: string, action: "login" | "signup") {
@@ -86,22 +87,20 @@ export async function handleResetPassword_Amplify(username: string) {
 
 export function handleResetPasswordNextSteps(output: ResetPasswordOutput) {
   const { nextStep } = output;
-  if (nextStep.resetPasswordStep === 'CONFIRM_RESET_PASSWORD_WITH_CODE') {
+  if (nextStep.resetPasswordStep === "CONFIRM_RESET_PASSWORD_WITH_CODE") {
     const codeDeliveryDetails = nextStep.codeDeliveryDetails;
-    console.log(`Confirmation code was sent to ${codeDeliveryDetails.deliveryMedium}`);
-  }
-  else if (nextStep.resetPasswordStep === 'DONE') {
-    console.log('Successfully reset password.');
-  }
-  else {
-    console.log('Error: Please try again.');
+    console.log(
+      `Confirmation code was sent to ${codeDeliveryDetails.deliveryMedium}`,
+    );
+  } else {
+    console.log("Successfully reset password.");
   }
 }
 
 export async function handleConfirmResetPassword({
   username,
   confirmationCode,
-  newPassword
+  newPassword,
 }: ConfirmResetPasswordInput) {
   try {
     await confirmResetPassword({ username, confirmationCode, newPassword });

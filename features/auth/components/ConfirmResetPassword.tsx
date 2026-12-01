@@ -10,8 +10,8 @@ import { CheckIcon } from "@/components/ui/icons";
 import { handleConfirmResetPassword } from "@/features/auth/auth-client";
 import { keepReturnTo } from "@/features/auth/return-to-browser";
 
-import PasswordInput from "./PasswordInput";
 import AuthShell from "./AuthShell";
+import PasswordInput from "./PasswordInput";
 
 const PASSWORD_RULES = [
   {
@@ -84,9 +84,9 @@ export default function ConfirmResetPasswordForm() {
 
     try {
       await handleConfirmResetPassword({
-        username: email, 
-        confirmationCode: code, 
-        newPassword: password
+        username: email,
+        confirmationCode: code,
+        newPassword: password,
       });
 
       router.push("/login");
@@ -175,7 +175,7 @@ export default function ConfirmResetPasswordForm() {
           />
         </Field>
 
-         <Field label="Password" htmlFor="signup-password">
+        <Field label="Password" htmlFor="signup-password">
           <PasswordInput
             id="signup-password"
             value={password}
@@ -215,7 +215,6 @@ export default function ConfirmResetPasswordForm() {
             })}
           </ul>
         </Field>
-
 
         {error && <FormAlert>{error}</FormAlert>}
 
