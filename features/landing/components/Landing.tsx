@@ -1,6 +1,5 @@
 import About from "./About";
 import Departments from "./Departments";
-import Faq from "./Faq";
 import FinalCta from "./FinalCta";
 import Hero from "./Hero";
 import HowItWorks from "./HowItWorks";
@@ -16,7 +15,6 @@ export default function Landing() {
       <Departments />
       <WhyStudents />
       <Roles />
-      <Faq />
       <FinalCta />
     </main>
   );

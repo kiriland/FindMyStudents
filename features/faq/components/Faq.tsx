@@ -2,28 +2,26 @@
 
 import { useState } from "react";
 
+import { H2, LEDE } from "@/components/ui/typography";
+
 import { FAQ } from "../faq";
-import { H2, LEDE } from "../styles";
 
 const CHIP =
   "cursor-pointer rounded-full border px-3 py-[7px] font-display text-sm leading-none font-medium transition-colors duration-150";
 
-/** Questions grouped by topic, with a filter. Every group is in the page; the filter only hides the others. */
+/** The Questions page: questions grouped by topic, with a filter. Every group is in the page; the filter only hides the others. */
 export default function Faq() {
   const [topic, setTopic] = useState("all");
   const topics = [{ id: "all", title: "All" }, ...FAQ];
 
   return (
-    <section
-      id="faq"
-      aria-labelledby="faq-title"
-      className="border-t border-line bg-surface py-[clamp(64px,9vw,104px)]"
+    <main
+      id="main"
+      className="w-full flex-1 pt-[clamp(40px,6vw,72px)] pb-[clamp(64px,9vw,104px)]"
     >
       <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="self-start reveal lg:sticky lg:top-[100px]">
-          <h2 id="faq-title" className={H2}>
-            Questions
-          </h2>
+        <div className="self-start lg:sticky lg:top-[100px]">
+          <h1 className={H2}>Questions</h1>
           <p className={LEDE}>
             About searching, accounts, Help Offers, profiles and privacy.
           </p>
@@ -83,6 +81,6 @@ export default function Faq() {
           ))}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

@@ -6,7 +6,7 @@ import { discoveryHref } from "@/features/courses/course-model";
 const LINKS = [
   { href: discoveryHref(), label: "Courses" },
   { href: "/#how", label: "How it works" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/faq", label: "Questions" },
 ];
 
 export default function Footer() {
