@@ -108,7 +108,7 @@ export default function Navbar({ profileBadge }: NavbarProps) {
   const navigationLinks = [
     { href: DISCOVERY_PATH, label: "Courses", current: coursesActive },
     { href: "/#how", label: "How it works", current: false },
-    { href: "/#faq", label: "Questions", current: false },
+    { href: "/faq", label: "Questions", current: pathname === "/faq" },
   ];
   const ownProfile = account ? profileHref(account.userId) : null;
   const solid = scrolled || menuOpen;

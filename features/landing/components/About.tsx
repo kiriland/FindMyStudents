@@ -1,6 +1,6 @@
 import { LogoMark } from "@/components/ui/Logo";
+import { H2 } from "@/components/ui/typography";
 
-import { H2 } from "../styles";
 import SampleAvatar from "./SampleAvatar";
 
 const STUDENTS = [

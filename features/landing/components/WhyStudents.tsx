@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import CourseTag from "@/components/ui/CourseTag";
 import { LogoMark } from "@/components/ui/Logo";
+import { H2, LEDE, SECTION_Y } from "@/components/ui/typography";
 
-import { H2, LEDE, SECTION_Y } from "../styles";
 import AccountCta from "./AccountCta";
 import SampleAvatar from "./SampleAvatar";
 
