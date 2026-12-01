@@ -1,6 +1,13 @@
+import type {
+  ConfirmResetPasswordInput,
+  ResetPasswordOutput,
+} from "aws-amplify/auth";
+
 import {
+  confirmResetPassword,
   confirmSignUp,
   getCurrentUser,
+  resetPassword,
   signIn,
   signUp,
 } from "aws-amplify/auth";
@@ -67,6 +74,39 @@ export async function confirmEmailSignup(
     username: email,
     confirmationCode,
   });
+}
+
+export async function handleResetPassword_Amplify(username: string) {
+  try {
+    const output = await resetPassword({ username });
+    handleResetPasswordNextSteps(output);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export function handleResetPasswordNextSteps(output: ResetPasswordOutput) {
+  const { nextStep } = output;
+  if (nextStep.resetPasswordStep === "CONFIRM_RESET_PASSWORD_WITH_CODE") {
+    const codeDeliveryDetails = nextStep.codeDeliveryDetails;
+    console.log(
+      `Confirmation code was sent to ${codeDeliveryDetails.deliveryMedium}`,
+    );
+  } else {
+    console.log("Successfully reset password.");
+  }
+}
+
+export async function handleConfirmResetPassword({
+  username,
+  confirmationCode,
+  newPassword,
+}: ConfirmResetPasswordInput) {
+  try {
+    await confirmResetPassword({ username, confirmationCode, newPassword });
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 export { getCurrentUser };

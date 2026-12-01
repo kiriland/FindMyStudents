@@ -1,4 +1,4 @@
-/** Shared type styles for landing sections. */
+/** Shared type styles for headings, ledes and page sections. */
 export const H2 =
   "font-display text-[clamp(26px,3vw,38px)] leading-[1.12] font-semibold tracking-[-0.03em]";
 export const LEDE =
