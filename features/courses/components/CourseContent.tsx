@@ -40,7 +40,7 @@ export default async function CourseContent({
         <ol className="flex flex-wrap items-center gap-1.5 text-sm text-subtle">
           <li>
             <Link href={discoveryHref()} prefetch={false} className={CRUMB}>
-              Courses
+              Dashboard
             </Link>
           </li>
           {department && (

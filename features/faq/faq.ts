@@ -1,7 +1,14 @@
+export interface FaqQuestion {
+  question: string;
+  answer: string;
+  /** Also shown in the short list of questions on the homepage. */
+  featured?: boolean;
+}
+
 export interface FaqGroup {
   id: string;
   title: string;
-  items: { question: string; answer: string }[];
+  items: FaqQuestion[];
 }
 
 // Each answer describes what the app does today. Update them when behaviour changes.
@@ -13,7 +20,8 @@ export const FAQ: FaqGroup[] = [
       {
         question: "Do I need an account to search for courses?",
         answer:
-          "No. Anyone can search the catalogue and open a course. To see which students offer help with it, log in.",
+          "Yes. Course search is on your Dashboard, which opens after you log in. Creating an account is free.",
+        featured: true,
       },
       {
         question: "What can I search for?",
@@ -55,11 +63,34 @@ export const FAQ: FaqGroup[] = [
         question: "What is a Help Offer?",
         answer:
           "A course you’ve said you can help other students with. It shows on your profile, and you appear in that course’s list of students offering help.",
+        featured: true,
       },
       {
         question: "How many courses can I offer help with?",
         answer:
           "Up to 15 at a time. Adding or removing a course saves straight away, so you can change them whenever you like.",
+      },
+    ],
+  },
+  {
+    id: "connections",
+    title: "Connections",
+    items: [
+      {
+        question: "How do I get in touch with a student who offers help?",
+        answer:
+          "Open their profile and send a Connection Request about one of the courses they offer help with. You can add a short message. If they accept, you’re connected and can both see each other’s contact details.",
+        featured: true,
+      },
+      {
+        question: "What happens if my request is declined?",
+        answer:
+          "You can send that student a new request after 7 days. The date shows on their profile and with your sent requests. Meanwhile, you can still send requests to other students.",
+      },
+      {
+        question: "Can I remove a Connection?",
+        answer:
+          "Yes. Either student can remove it from their profile. Contact details are hidden from both of you again, and either of you can send a new request.",
       },
     ],
   },
@@ -70,12 +101,13 @@ export const FAQ: FaqGroup[] = [
       {
         question: "Who can see my profile?",
         answer:
-          "Students who are logged in. They see your first name and last initial, picture, bio and Help Offers. Visitors who aren’t logged in can’t open profiles, and on a course page they only see how many students offer help.",
+          "Students who are logged in. They see your first name and last initial, picture, bio and Help Offers. Visitors who aren’t logged in can’t open profiles or see who offers help.",
       },
       {
         question: "Who can see my contact details?",
         answer:
-          "Only you, for now. Your phone number, Discord and Instagram are optional and aren’t shown to other students.",
+          "Only you and the students you’re connected with. Your phone number, Discord and Instagram are optional, and they never appear on course pages.",
+        featured: true,
       },
       {
         question: "What profile picture can I upload?",
@@ -90,3 +122,8 @@ export const FAQ: FaqGroup[] = [
     ],
   },
 ];
+
+/** The questions the homepage shows, in the order they appear on /faq. */
+export const FEATURED_QUESTIONS = FAQ.flatMap((group) =>
+  group.items.filter((item) => item.featured),
+);

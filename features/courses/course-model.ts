@@ -1,6 +1,12 @@
+import { loginHref } from "@/features/auth/return-to";
+
 export const SCHOOL = { name: "Baruch College", slug: "baruch" };
 export const PAGE_SIZE = 20;
+// The Dashboard: the one place to search courses, for signed-in students
+// (see docs/adr/0002). Visitors are sent to log in and brought back here.
 export const DISCOVERY_PATH = "/dashboard";
+// The course search section on the Dashboard; pagination scrolls back to it.
+export const DISCOVERY_SECTION_ID = "explore-classes";
 // The course view's main heading; the course modal uses it as its accessible name.
 export const COURSE_HEADING_ID = "course-heading";
 
@@ -76,6 +82,14 @@ export async function fetchCoursePage(
     signal,
     cache: "no-store",
   });
+  if (response.status === 401) {
+    // The session ended while the page was open: log in again, then come back
+    // to this page and its search. A full navigation, so nothing stale stays.
+    window.location.assign(
+      loginHref(`${window.location.pathname}${window.location.search}`),
+    );
+    throw new Error("Logged out.");
+  }
   if (!response.ok) {
     throw new Error("Could not load courses.");
   }
