@@ -60,12 +60,12 @@ business concerns grouped into feature modules.
 ```text
 app/                 # Routes and layouts only
 ├── (auth)/           # Login, signup, and confirmation routes
-├── (courses)/        # Course directory (/dashboard) and course pages
-└── (profiles)/       # Student Profiles at /students/[id]
+├── (courses)/        # Dashboard (/dashboard, signed in only) and course pages
+└── (profiles)/       # Student Profiles at /students/[id]; /profile opens your own
 components/           # Shared UI primitives
 features/
 ├── auth/             # Cognito auth client, server session, and auth components
-├── courses/          # Course catalogue, search, and course pages
+├── courses/          # Course catalogue, Dashboard course search, and course pages
 └── profiles/         # Profiles module (server-only) and Profile components
 lib/                 # Shared infrastructure configuration
 ```

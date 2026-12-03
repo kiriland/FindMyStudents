@@ -4,7 +4,6 @@ import CourseTag from "@/components/ui/CourseTag";
 import { LogoMark } from "@/components/ui/Logo";
 import { H2, LEDE, SECTION_Y } from "@/components/ui/typography";
 
-import AccountCta from "./AccountCta";
 import SampleAvatar from "./SampleAvatar";
 
 interface Reason {
@@ -92,10 +91,6 @@ export default function WhyStudents() {
             Built around the way Baruch students already think about school: one
             course at a time.
           </p>
-          <AccountCta
-            signedInLabel="Go to your profile"
-            className="mt-[26px]"
-          />
         </div>
         <ul>
           {REASONS.map((reason) => (
