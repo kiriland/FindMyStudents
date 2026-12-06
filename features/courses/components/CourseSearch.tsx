@@ -12,6 +12,7 @@ import type { CoursePage, CourseQuery } from "../course-model";
 import {
   courseHref,
   DISCOVERY_PATH,
+  DISCOVERY_SECTION_ID,
   discoveryHref,
   EMPTY_QUERY,
   PAGE_SIZE,
@@ -68,7 +69,7 @@ export default function CourseSearch() {
   const pathname = usePathname();
   const params = useSearchParams();
   // Course links carry the originating query, including when reached via Back.
-  // The field only writes to the URL on the dashboard itself, not under a course panel.
+  // The field only writes to the URL on the Dashboard itself, not under a course panel.
   const {
     query,
     queryKey,
@@ -85,10 +86,11 @@ export default function CourseSearch() {
 
   useEffect(() => {
     if (pathname === DISCOVERY_PATH && params.toString() !== queryKey) {
+      // Keep any #section the link pointed at.
       window.history.replaceState(
         null,
         "",
-        discoveryHref(readCourseQuery(params)),
+        discoveryHref(readCourseQuery(params)) + window.location.hash,
       );
     }
   }, [pathname, params, queryKey]);
@@ -163,7 +165,7 @@ export default function CourseSearch() {
       return;
     }
     navigate({ ...currentPage.query, page });
-    const top = document.querySelector("#explore-classes");
+    const top = document.getElementById(DISCOVERY_SECTION_ID);
     if (top && top.getBoundingClientRect().top < 0) {
       top.scrollIntoView({ block: "start" });
     }

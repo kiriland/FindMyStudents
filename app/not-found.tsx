@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonClass } from "@/components/ui/button";
-import { discoveryHref } from "@/features/courses/course-model";
 
 export default function NotFound() {
   return (
@@ -16,16 +15,11 @@ export default function NotFound() {
           This page isn’t here
         </h1>
         <p className="mx-auto mt-3 mb-7 max-w-[40ch] text-[17px] text-muted">
-          The link may be old or mistyped. Try searching for a course instead.
+          The link may be old or mistyped.
         </p>
-        <div className="flex flex-wrap justify-center gap-2.5">
-          <Link href={discoveryHref()} className={buttonClass()}>
-            Browse courses
-          </Link>
-          <Link href="/" className={buttonClass({ variant: "secondary" })}>
-            Go home
-          </Link>
-        </div>
+        <Link href="/" className={buttonClass()}>
+          Go to the homepage
+        </Link>
       </div>
     </main>
   );

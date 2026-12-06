@@ -26,15 +26,23 @@ export function LogoMark({
 }
 
 /** The mark and the wordmark, linking home. */
-export default function Logo({ onClick }: { onClick?: () => void }) {
+export default function Logo({
+  onClick,
+  compact = false,
+}: {
+  onClick?: () => void;
+  /** Show the mark alone below 480px, where the bar holds more than the logo. */
+  compact?: boolean;
+}) {
   return (
     <Link
       href="/"
       onClick={onClick}
-      className="inline-flex shrink-0 items-center gap-2.5 rounded-md font-display text-[19px] leading-none font-semibold tracking-[-0.025em] text-ink"
+      className="inline-flex shrink-0 items-center gap-2.5 rounded-md font-display text-[19px] leading-none font-semibold tracking-[-0.025em] text-ink max-[400px]:gap-2 max-[400px]:text-[17px]"
     >
-      <LogoMark />
-      <span>
+      <LogoMark className="size-[34px] max-[400px]:size-[30px]" />
+      {/* Narrow screens may show the mark alone; the name still labels the link. */}
+      <span className={compact ? "max-[479px]:sr-only" : "max-[339px]:sr-only"}>
         FindMy<span className="text-brand">Students</span>
       </span>
     </Link>

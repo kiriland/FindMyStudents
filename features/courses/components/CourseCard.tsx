@@ -44,7 +44,7 @@ export default function CourseCard({
           {department || course.courseCode}
         </span>
         <span
-          className={`relative font-display leading-none tracking-[-0.03em] [overflow-wrap:anywhere] text-ink tabular-nums transition-colors duration-300 ${number.length > 4 ? "text-[19px] sm:text-[23px]" : "text-[23px] sm:text-[28px]"} ${HOVER}`}
+          className={`relative font-display leading-none tracking-[-0.03em] [overflow-wrap:anywhere] text-ink tabular-nums transition-colors duration-300 ${number.length > 4 ? "text-[17px] sm:text-[23px]" : "text-[21px] sm:text-[28px]"} ${HOVER}`}
         >
           {number}
         </span>
