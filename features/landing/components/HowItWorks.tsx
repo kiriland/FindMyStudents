@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import CourseTag from "@/components/ui/CourseTag";
 import { SearchIcon } from "@/components/ui/icons";
 import { H2, LEDE, SECTION_Y } from "@/components/ui/typography";
 
@@ -16,7 +15,7 @@ interface Step {
 const STEPS: Step[] = [
   {
     title: "Search for a course",
-    text: "Type a course code like CIS 3400, a title or a topic, or browse a department. Anyone can search, no account needed.",
+    text: "Log in and open your Dashboard. Type a course code like CIS 3400, a title or a topic, or pick a department.",
     range: "md:scroll-range-[cover_17%_cover_19%]",
     visual: (
       <div className="flex h-[42px] w-full items-center gap-2 rounded-ctl border border-line-strong bg-surface px-3 font-display text-[15px] leading-none font-medium">
@@ -28,7 +27,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Find students offering help",
-    text: "Open the course to see which classmates have added it to their Help Offers. Log in to see who they are.",
+    text: "Open the course to see which classmates offer help with it, then read their profiles to find a good fit.",
     range: "md:scroll-range-[cover_31%_cover_33%]",
     visual: (
       <>
@@ -51,8 +50,8 @@ const STEPS: Step[] = [
     ),
   },
   {
-    title: "Explore their profiles",
-    text: "Read their bio and see every course they offer help with, so you can tell who fits what you need.",
+    title: "Connect with them",
+    text: "Send a Connection Request from their profile. Once they accept, you can both see each other’s contact details.",
     range: "md:scroll-range-[cover_45%_cover_47%]",
     visual: (
       <>
@@ -61,9 +60,8 @@ const STEPS: Step[] = [
           <strong className="block font-display leading-[1.2] font-semibold text-ink">
             Maya C.
           </strong>
-          <span className="mt-1.5 flex flex-wrap gap-1.5">
-            <CourseTag code="CIS 3400" size="sm" />
-            <CourseTag code="MTH 2003" size="sm" />
+          <span className="mt-1.5 inline-flex w-fit items-center rounded-full bg-green-50 px-2.5 py-1 font-display text-[13px] leading-[1.2] font-semibold text-success">
+            Connected
           </span>
         </span>
       </>
@@ -84,7 +82,7 @@ export default function HowItWorks() {
             How it works
           </h2>
           <p className={LEDE}>
-            Three steps from “I’m stuck” to knowing who can help.
+            Three steps from “I’m stuck” to talking with someone who can help.
           </p>
         </div>
 

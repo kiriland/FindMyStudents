@@ -80,7 +80,8 @@ export default function AccountMenu({
         >
           {initial || "•"}
         </span>
-        <span className="truncate">{email ?? "Logged in"}</span>
+        {/* Phones show only the initial; the email still names the button. */}
+        <span className="truncate max-sm:sr-only">{email ?? "Logged in"}</span>
         {profileBadge}
         <ChevronIcon
           className={`size-4 text-subtle transition-transform duration-250 ease-soft ${isOpen ? "rotate-180" : ""}`}

@@ -1,11 +1,12 @@
 import Link from "next/link";
 
 import Logo from "@/components/ui/Logo";
-import { discoveryHref } from "@/features/courses/course-model";
 
+// Reference links. The tasks themselves (searching, the account) are on the
+// homepage and in the navbar.
 const LINKS = [
-  { href: discoveryHref(), label: "Courses" },
   { href: "/#how", label: "How it works" },
+  { href: "/#offer-help", label: "Offer help" },
   { href: "/faq", label: "Questions" },
 ];
 
